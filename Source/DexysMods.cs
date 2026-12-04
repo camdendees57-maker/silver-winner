@@ -13,7 +13,7 @@ namespace DexysMods.Core
     public class ModMain : MelonMod
     {
         public static ModMain Instance;
-        public static HarmonyLib.Harmony HarmonyInstance;
+        public static new HarmonyLib.Harmony HarmonyInstance;
 
         public override void OnEarlyInitializeMelon()
         {
@@ -31,7 +31,7 @@ namespace DexysMods.Core
 
         public override void OnSceneWasLoaded(int buildIndex, string sceneName)
         {
-            if (sceneName.Contains("Level") || sceneName.Contains("BONELAB") || MarrowGame.Instance != null)
+            if (sceneName.Contains("Level") || sceneName.Contains("BONELAB") || Player.RigManager != null)
             {
                 OnBonelabLevelLoaded();
             }
@@ -39,31 +39,33 @@ namespace DexysMods.Core
 
         private void OnBonelabLevelLoaded()
         {
-            var player = Player.GetLocalPlayer();
-            if (player != null)
+            if (Player.RigManager != null)
             {
-                Menu3D.AttachToPlayer(player);
+                Menu3D.AttachToPlayer(Player.RigManager);
             }
         }
 
         public static void ToggleFly(bool enabled)
         {
-            var rig = Player.GetLocalPlayer()?.GetComponent<RigManager>();
+            var rig = Player.RigManager;
             if (rig == null) return;
 
-            if (enabled)
+            if (enabled && rig.physicsRig != null)
             {
-                rig.physicsRig.torso.velocity = Vector3.zero;
+                // Zero out velocity on the physics rig torso if available
+                var torso = rig.physicsRig.torso;
+                if (torso != null)
+                    torso.velocity = Vector3.zero;
             }
         }
     }
 
     public static class GameRefs
     {
-        public static RigManager LocalRig => Player.GetLocalPlayer()?.GetComponent<RigManager>();
-        public static Transform LocalHead => LocalRig?.head;
-        public static Vector3 LocalPosition => LocalRig?.physicsRig.feet.transform.position ?? Vector3.zero;
-        public static bool IsLocalPlayer() => LocalRig != null;
+        public static RigManager LocalRig => Player.RigManager;
+        public static Transform LocalHead => Player.Head;
+        public static Vector3 LocalPosition => Player.PhysicsRig?.feet?.transform.position ?? Vector3.zero;
+        public static bool IsLocalPlayer() => Player.RigManager != null;
     }
 
     // Stub classes so the original menu structure compiles without full decompile

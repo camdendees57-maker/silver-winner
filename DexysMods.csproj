@@ -34,5 +34,9 @@
       <HintPath>Refs/Il2CppSLZ.Marrow.dll</HintPath>
       <Private>false</Private>
     </Reference>
+    <Reference Include="Il2Cppmscorlib">
+      <HintPath>Refs/Il2Cppmscorlib.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
   </ItemGroup>
 </Project>
