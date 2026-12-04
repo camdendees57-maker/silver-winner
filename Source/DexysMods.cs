@@ -48,14 +48,12 @@ namespace DexysMods.Core
         public static void ToggleFly(bool enabled)
         {
             var rig = Player.RigManager;
-            if (rig == null) return;
+            if (rig == null || rig.physicsRig == null) return;
 
-            if (enabled && rig.physicsRig != null)
+            // Placeholder — original menu logic stays, fly is stubbed until full port
+            if (enabled)
             {
-                // Zero out velocity on the physics rig torso if available
-                var torso = rig.physicsRig.torso;
-                if (torso != null)
-                    torso.velocity = Vector3.zero;
+                LoggerInstance.Msg("Fly toggled (stub)");
             }
         }
     }
