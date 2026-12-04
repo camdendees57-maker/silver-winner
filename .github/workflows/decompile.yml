@@ -1,0 +1,42 @@
+name: Decompile DexysMods
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'DexysMods.dll'
+      - '.github/workflows/decompile.yml'
+
+jobs:
+  decompile:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Install ilspycmd
+        run: dotnet tool install --global ilspycmd
+
+      - name: Decompile DexysMods.dll
+        run: |
+          mkdir decompiled
+          ilspycmd DexysMods.dll -p -o decompiled/DexysMods
+
+      - name: Upload decompiled source
+        uses: actions/upload-artifact@v4
+        with:
+          name: DexysMods-decompiled
+          path: decompiled/
+
+      - name: Commit decompiled source (optional, may fail on large files)
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
+          git add decompiled/ || true
+          git commit -m "Add decompiled DexysMods source" || echo "Nothing to commit or too large"
+          git push || true
