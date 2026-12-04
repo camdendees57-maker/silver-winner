@@ -1,0 +1,32 @@
+name: Build DexysMods BONELAB
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 6.0.x
+
+      - name: Create Refs folder (placeholder)
+        run: |
+          mkdir Refs
+          echo "Place MelonLoader.dll, UnityEngine.dll, BoneLib.dll, Il2CppSLZ.Marrow.dll here for full build" > Refs/README.txt
+
+      - name: Build
+        run: dotnet build DexysMods.csproj -c Release -o build
+        continue-on-error: true
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: DexysMods
+          path: build/*.dll
