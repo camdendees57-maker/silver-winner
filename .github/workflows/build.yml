@@ -18,8 +18,8 @@ jobs:
 
       - name: Create Refs folder (placeholder)
         run: |
-          mkdir Refs
-          echo "Place MelonLoader.dll, UnityEngine.dll, BoneLib.dll, Il2CppSLZ.Marrow.dll here for full build" > Refs/README.txt
+          New-Item -ItemType Directory -Force -Path Refs | Out-Null
+          Set-Content -Path Refs/README.txt -Value "Place MelonLoader.dll, UnityEngine.dll, BoneLib.dll, Il2CppSLZ.Marrow.dll here for full build"
 
       - name: Build
         run: dotnet build DexysMods.csproj -c Release -o build
