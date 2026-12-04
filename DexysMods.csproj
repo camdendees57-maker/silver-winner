@@ -3,8 +3,8 @@
     <TargetFramework>net8.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>disable</Nullable>
-    <AssemblyName>DexysMods</AssemblyName>
-    <RootNamespace>DexysMods</RootNamespace>
+    <AssemblyName>DexysModsBONELAB</AssemblyName>
+    <RootNamespace>DexysModsBONELAB</RootNamespace>
     <LangVersion>latest</LangVersion>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
@@ -14,6 +14,12 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <!-- Original full menu DLL (do not modify) -->
+    <Reference Include="DexysMods">
+      <HintPath>DexysMods.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+
     <Reference Include="MelonLoader">
       <HintPath>Refs/MelonLoader.dll</HintPath>
       <Private>false</Private>
@@ -36,6 +42,10 @@
     </Reference>
     <Reference Include="Il2Cppmscorlib">
       <HintPath>Refs/Il2Cppmscorlib.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Il2CppInterop.Runtime">
+      <HintPath>Refs/Il2CppInterop.Runtime.dll</HintPath>
       <Private>false</Private>
     </Reference>
   </ItemGroup>
