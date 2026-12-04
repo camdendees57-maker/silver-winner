@@ -53,7 +53,7 @@ namespace DexysMods.Core
             // Placeholder — original menu logic stays, fly is stubbed until full port
             if (enabled)
             {
-                LoggerInstance.Msg("Fly toggled (stub)");
+                Instance?.LoggerInstance.Msg("Fly toggled (stub)");
             }
         }
     }
