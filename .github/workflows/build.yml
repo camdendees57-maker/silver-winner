@@ -14,12 +14,12 @@ jobs:
       - name: Setup .NET
         uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: 6.0.x
+          dotnet-version: 8.0.x
 
-      - name: Create Refs folder (placeholder)
+      - name: Create Refs folder and placeholder
         run: |
           New-Item -ItemType Directory -Force -Path Refs | Out-Null
-          Set-Content -Path Refs/README.txt -Value "Place MelonLoader.dll, UnityEngine.dll, BoneLib.dll, Il2CppSLZ.Marrow.dll here for full build"
+          Set-Content -Path Refs/README.txt -Value "Place MelonLoader.dll, 0Harmony.dll, UnityEngine.CoreModule.dll, BoneLib.dll, Il2CppSLZ.Marrow.dll here"
 
       - name: Build
         run: dotnet build DexysMods.csproj -c Release -o build
